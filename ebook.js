@@ -194,7 +194,7 @@ exports.build = (a1, a2) => {
     `<div data-fig="femme-soumise|Femme tête baissée, rapport de force inversé, ambiance éditoriale sombre|Le rapport de force s'inverse"></div>` +
     `<div class="cover"><p class="kick">VOIX DE L'OMBRE · Dossier personnel</p><h1 style="font-size:clamp(2rem,9vw,3.4rem)">Ton dossier</h1>` +
     `<p class="lead">Écrit avec tes réponses, le ${new Date().toLocaleDateString("fr-FR")}. Couple : ${TIER[tier(g1)].toLowerCase()} Toi : ${PROF[tier(g2)]}.</p>` +
-    `<h2>Table des matières</h2><ol class="toc">$+{ch.map((c, i) => `<li><a href="#c${i}">${c[0]}</a></li>`).join("")}<li><a href="#conclusion">Conclusion</a></li></ol></div>` +
+`<h2>Table des matières</h2><ol class="toc">${ch.map((c, i) => `<li><a href="#c${i}">${c[0]}</a></li>`).join("")}<li><a href="#conclusion">Conclusion</a></li></ol></div>` +
     ch.map((c, i) => `<div class="ch" id="c${i}"><p class="kick">Chapitre ${i + 1}</p><h3>${c[0]}</h3>${c[1]}</div>`).join("") +
     conclusion +
     `<p class="sig">Si tu veux la mentalité de l'ombre, coupe ce qui te vide, pose une règle et ne demande pas la permission. Tu connais maintenant ton terrain.</p>` +
