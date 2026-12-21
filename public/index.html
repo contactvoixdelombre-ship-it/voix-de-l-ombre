@@ -250,7 +250,23 @@ async function check(){
   if(d.paid){ok=true;start(2)}else e.textContent="Paiement pas encore reçu. Attends une minute et réessaie.";
  }catch(x){e.textContent="Serveur injoignable."}
 }
-async function genBook(){
+  function buildFreeVerdict5Sentences(stats) {
+    const {
+      culpabilisation = 0,
+      soumission = 0,
+      profil = "Bêta",
+      signature = "Celui qui a peur de perdre a déjà perdu."
+    } = stats;
+
+    const s1 = `Ton diagnostic gratuit tombe : tu affiches ${culpabilisation}% de culpabilisation et ${soumission}% de tests de soumission dans ta relation.`;
+    const s2 = `Dans un couple sans cohabitation, ces chiffres montrent que tu cèdes du terrain avant même de poser tes limites.`;
+    const s3 = `Plus tu cherches à te justifier pour garder la paix, plus l'autre prend le contrôle du cadre et de tes décisions.`;
+    const s4 = `Aujourd'hui, ton positionnement penche vers ${profil}, ce qui te coûte du respect au quotidien.`;
+    const s5 = `Rappelle-toi cette règle : ${signature} — c'est con mais c'est réel.`;
+
+    return [s1, s2, s3, s4, s5].join(" ");
+  }
+ async function genBook(){
  show("wait");
  try{
   const {r,d}=await api("/api/generate-ebook",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({session:code,a1:A1,a2:A2})});
