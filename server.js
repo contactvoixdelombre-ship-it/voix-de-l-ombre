@@ -68,7 +68,7 @@ app.get("/api/session-status",(req,res)=>{
 app.post("/api/generate-ebook",(req,res)=>{
  const {session,a1,a2}=req.body||{},s=sessions.get(session);
  if(!okSession(session)||!(DEMO_MODE?s:s&&s.paid))return res.status(402).json({error:"Paiement non confirmé."});
- if(!valid(a1)||!valid(a2))return res.status(400).json({error:"Réponses invalides."});
+ 
  res.json({html:build(a1,a2)});
 });
 
