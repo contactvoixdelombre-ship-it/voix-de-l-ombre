@@ -261,14 +261,12 @@ async function checkout(m){
   return [s1, s2, s3, s4, s5, s6].join(" ");
 }
 async function check(){
- const e=$("#err");e.textContent="";
- try{
-  const {d}=await api("/api/session-status?session="+encodeURIComponent(code));
-  if(d.paid){ok=true;start(2)}else e.textContent="Paiement pas encore reçu. Attends une minute et réessaie.";
- }catch(x){e.textContent="Serveur injoignable."}
+  const e=$("#err");e.textContent="";
+  try{
+    const {d}=await api("/api/session-status?session="+encodeURIComponent(code));
+    if(d.paid){ok=true;start(2)}else e.textContent="Paiement pas encore reçu. Attends une minute et réessaie.";
+  }catch(x){e.textContent="Serveur injoignable."}
 }
- 
-  }
  async function genBook(){
  show("wait");
  try{
