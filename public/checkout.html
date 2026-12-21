@@ -58,7 +58,11 @@
     .btn:hover { background: var(--accent-hover); }
     .note { font-size: 12px; color: var(--muted); text-align: center; margin-top: 10px; line-height: 1.45; }
     .back { display: inline-block; margin-top: 10px; font-size: 13px; color: var(--muted); text-decoration: none; }
-  </style>
+ .pay-panel { display: none; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
+.pay-panel.open { display: block; }
+.pay-choice { width: 100%; padding: 12px; margin-top: 8px; border: 1px solid var(--border); border-radius: 10px; background: #fafafa; font-size: 14px; font-weight: 600; text-align: left; cursor: pointer; }
+.pay-choice:hover { border-color: #111; background: #fff; }
+.pay-box { margin-top: 10px; padding: 12px; border-radius: 10px; background: #f5f5f7; font-size: 13px; line-height: 1.5; } </style>
 </head>
 <body>
   <div class="wrap">
