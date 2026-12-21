@@ -243,6 +243,23 @@ async function checkout(m){
   else e.textContent=d.error||"Le paiement n'a pas démarré. Réessaie.";
  }catch(x){e.textContent="Serveur injoignable."}
 }
+ function buildFreeVerdict5Sentences(stats = {}) {
+  const {
+    culpabilisation = 0,
+    soumission = 0,
+    profil = "Bêta",
+    signature = "Celui qui a peur de perdre a déjà perdu."
+  } = stats;
+
+  const s1 = `Ton diagnostic te situe sur un profil ${profil}, avec ${culpabilisation}% de culpabilisation et ${soumission}% de soumission dans ta dynamique actuelle.`;
+  const s2 = `Dans une relation sans cohabitation, ces repères montrent que tu encaisses souvent avant même d'avoir posé un cadre clair.`;
+  const s3 = `Quand la tension monte, tu as tendance à céder du terrain ou à te justifier pour acheter un calme temporaire.`;
+  const s4 = `À force, ce réflexe abîme le respect réel, parce que l'autre comprend que la pression suffit à te faire reculer.`;
+  const s5 = `Pour la suite, ralentis avant de répondre et tiens une limite simple sans chercher à te faire pardonner d'exister.`;
+  const s6 = `Rappelle-toi cette règle : ${signature} — si tu veux le plan complet et les scripts, l'e-book à 5 000 FCFA est là pour ça.`;
+
+  return [s1, s2, s3, s4, s5, s6].join(" ");
+}
 async function check(){
  const e=$("#err");e.textContent="";
  try{
@@ -250,21 +267,7 @@ async function check(){
   if(d.paid){ok=true;start(2)}else e.textContent="Paiement pas encore reçu. Attends une minute et réessaie.";
  }catch(x){e.textContent="Serveur injoignable."}
 }
-  function buildFreeVerdict5Sentences(stats) {
-    const {
-      culpabilisation = 0,
-      soumission = 0,
-      profil = "Bêta",
-      signature = "Celui qui a peur de perdre a déjà perdu."
-    } = stats;
-
-    const s1 = `Ton diagnostic gratuit tombe : tu affiches ${culpabilisation}% de culpabilisation et ${soumission}% de tests de soumission dans ta relation.`;
-    const s2 = `Dans un couple sans cohabitation, ces chiffres montrent que tu cèdes du terrain avant même de poser tes limites.`;
-    const s3 = `Plus tu cherches à te justifier pour garder la paix, plus l'autre prend le contrôle du cadre et de tes décisions.`;
-    const s4 = `Aujourd'hui, ton positionnement penche vers ${profil}, ce qui te coûte du respect au quotidien.`;
-    const s5 = `Rappelle-toi cette règle : ${signature} — c'est con mais c'est réel.`;
-
-    return [s1, s2, s3, s4, s5].join(" ");
+ 
   }
  async function genBook(){
  show("wait");
