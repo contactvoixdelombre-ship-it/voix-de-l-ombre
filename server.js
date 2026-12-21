@@ -73,7 +73,7 @@ app.post("/api/generate-ebook",(req,res)=>{
 });
 
 // Sert seulement le front (pas le dossier backend, pas les secrets).
-app.get("/",(q,r)=>r.sendFile(path.join(__dirname,"..","index.html")));
+app.get("/", (q, r) => r.sendFile(path.join(__dirname, "index.html")));
 app.use("/assets",express.static(path.join(__dirname,"..","assets")));
 
 app.listen(PORT,()=>console.log("VOIX DE L'OMBRE sur http://localhost:"+PORT+(DEMO_MODE?"  [DEMO_MODE]":"")));
