@@ -121,7 +121,13 @@
       <button class="btn" type="submit">Acheter</button>
       <p class="note" id="statusMsg">
         Tu gardes ton code de l'Ombre pour débloquer le PDF dès confirmation.
-      </p>
+      <div class="pay-panel" id="payPanel">
+  <strong>Choisis comment régler (6 000 F CFA) :</strong>
+  <button class="pay-choice" type="button" id="optLink">1. Lien de paiement en ligne (dès que tu colles ton lien)</button>
+  <button class="pay-choice" type="button" id="optTransfer">2. Transfert / reçu avec ton code de session</button>
+  <button class="pay-choice" type="button" id="optCard">3. Paiement carte / agrégateur (à connecter)</button>
+  <div class="pay-box" id="payDetails"></div>
+</div>
     </form>
 
     <a class="back" href="/">← Retour au verdict</a>
@@ -156,13 +162,29 @@
         });
       } catch (_) {}
 
-      if (EXTERNAL_CHECKOUT_URL) {
-        const sep = EXTERNAL_CHECKOUT_URL.includes("?") ? "&" : "?";
-        window.location.href = `${EXTERNAL_CHECKOUT_URL}${sep}code=${encodeURIComponent(code)}`;
-      } else {
+const panel = document.getElementById("payPanel");
+        const details = document.getElementById("payDetails");
+        panel.classList.add("open");
+
+        if (EXTERNAL_CHECKOUT_URL) {
+          const sep = EXTERNAL_CHECKOUT_URL.includes("?") ? "&" : "?";
+          window.location.href = `${EXTERNAL_CHECKOUT_URL}${sep}code=${encodeURIComponent(code)}`;
+          return;
+        }
+
         document.getElementById("statusMsg").textContent =
-          `Commande enregistrée (${PRICE_FCFA.toLocaleString("fr-FR")} F CFA) pour ${code}. Colle ton lien de paiement dans EXTERNAL_CHECKOUT_URL pour activer la redirection.`;
-      }
+          `Commande enregistrée (${PRICE_FCFA.toLocaleString("fr-FR")} F CFA) pour ${code}.`;
+        details.innerHTML = `Choisis une option ci-dessus pour finaliser <strong>${code}</strong>.`;
+
+        document.getElementById("optLink").onclick = () => {
+          details.innerHTML = `Aucun lien externe n'est encore collé dans <code>EXTERNAL_CHECKOUT_URL</code>. Dès que tu ajoutes ton lien de boutique/encaissement, ce bouton ouvrira directement le paiement pour <strong>${code}</strong>.`;
+        };
+        document.getElementById("optTransfer").onclick = () => {
+          details.innerHTML = `Garde le code <strong>${code}</strong> et ton reçu de <strong>6 000 F CFA</strong>, puis envoie-les sur ton canal de validation (WhatsApp/Telegram) pour débloquer le PDF.`;
+        };
+        document.getElementById("optCard").onclick = () => {
+          details.innerHTML = `Le paiement par carte directe sur le site nécessite un agrégateur/processeur (pas un numéro de carte perso). À brancher quand tu actives ton compte marchand.`;
+        };
     });
   </script>
 </body>
