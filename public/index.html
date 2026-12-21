@@ -275,13 +275,11 @@ async function check(){
   $("#book").innerHTML=d.html;hydrate();show("bookS");
  }catch(x){show("pay");$("#err").textContent="Serveur injoignable."}
 }
-
 /* Visuels : si l'image manque, on garde le fond sombre et le libellé */
 function hydrate(){document.querySelectorAll("[data-fig]").forEach(d=>{
  const [f,alt,l]=d.dataset.fig.split("|");d.className="fig";d.removeAttribute("data-fig");
  const i=new Image();i.alt=alt;i.loading="lazy";i.onerror=()=>d.classList.add("empty");i.src="assets/"+f+".jpg";
  const c=document.createElement("span");c.className="cap";c.textContent=l;d.append(i,c)})}
-
 hydrate();
 try{const sv=JSON.parse(localStorage.getItem("vo")||"null");
  if(sv&&sv.code){code=sv.code;A1=sv.A1||[];$("#codeA").textContent=code;$("#codeB").textContent=code;
@@ -305,5 +303,6 @@ window.addEventListener("DOMContentLoaded", () => {
   });
   obs.observe(resSec, { attributes: true, childList: true, subtree: true });
 });
+</script>
 </body>
 </html>
