@@ -81,6 +81,7 @@ app.get("/", (req, res) => {
   if (fs.existsSync(publicHtml)) return res.sendFile(publicHtml);
   return res.status(404).send("index.html introuvable");
 });
-app.use("/assets",express.static(path.join(__dirname,"..","assets")));
+app.use("/assets", express.static(path.join(__dirname, "public", "assets")));
+app.use(express.static(path.join(__dirname, "public")));
 
 app.listen(PORT,()=>console.log("VOIX DE L'OMBRE sur http://localhost:"+PORT+(DEMO_MODE?"  [DEMO_MODE]":"")));
