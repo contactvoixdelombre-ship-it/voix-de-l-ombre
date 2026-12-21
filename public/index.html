@@ -290,25 +290,17 @@ setInterval(() => {
   const box = document.getElementById("freeVerdictBox");
   const resSec = document.getElementById("res");
   if (!box || !resSec || resSec.hidden) return;
-  const raw = resSec.innerText || "";
-  const getPct = (label) => {
-    const m = raw.match(new RegExp(label + "[^\\d]{0,40}(\\d{1,3})\\s*%", "i"));
-    return m ? Number(m[1]) : 0;
-  };
-  const headerMatch = raw.match(/Rapport de force\s*:\s*([^\n(]+)\((\d{1,3})\s*%\)/i);
-  const profil = headerMatch ? headerMatch[1].trim() : "Sous pression";
-  const culpabilisation = getPct("CULPABILISATION");
-  const soumission = Math.max(getPct("QUI MÈNE"), getPct("SOUMIS"));
-  const sig = `${profil} (${headerMatch ? headerMatch[2] : 0}%) — celui qui a peur de perdre a déjà perdu.`;
-  const signatureKey = `${profil}|${culpabilisation}|${soumission}`;
-  if (box.dataset.sig === signatureKey) return;
+  const text = resSec.innerText || "";
+  if (box.dataset.done === "1") return;
+  const pcts = [...text.matchAll(/(\d{1,3})\s*%/g)].map(m => Number(m[1]));
+  const header = (text.split("\n")[0] || "").replace(/^Rapport de force\s*:\s*/i, "").trim();
   box.textContent = buildFreeVerdict5Sentences({
-    culpabilisation,
-    soumission,
-    profil,
-    signature: sig
+    culpabilisation: pcts[3] ?? pcts[2] ?? 0,
+    soumission: pcts[1] ?? pcts[0] ?? 0,
+    profil: header || "Sous pression",
+    signature: `${header || "Diagnostic"} — celui qui a peur de perdre a déjà perdu.`
   });
-  box.dataset.sig = signatureKey;
-}, 400);
+  box.dataset.done = "1";
+}, 500);
 </body>
 </html>
