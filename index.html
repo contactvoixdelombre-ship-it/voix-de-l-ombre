@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VOIX DE L'OMBRE</title>
+<style>
+:root{--bg:#0b0c0e;--card:#14161a;--ink:#eceef1;--mut:#8a909a;--line:#282c34;--ice:#9fb6c8;--red:#d0343a}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:hidden}
+section{max-width:740px;margin:0 auto;padding:40px 20px 80px}
+[hidden]{display:none!important}
+h1,h2,h3{font-family:Georgia,serif;font-weight:400;margin:0}
+h1{font-size:clamp(2.2rem,10vw,4.2rem);line-height:1.05;text-transform:uppercase;letter-spacing:.08em;margin:.25em 0;overflow-wrap:anywhere}
+h2{font-size:1.5rem;line-height:1.3;margin:1em 0 .6em}
+p{margin:.7em 0}
+.kick{color:var(--red);text-transform:uppercase;letter-spacing:.2em;font-size:.75rem;margin:0}
+.lead{color:var(--ice);font-size:1.15rem}
+.mut{color:var(--mut);font-size:.9rem}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:22px}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--ink);color:#000;border:0;padding:14px 22px;text-transform:uppercase;letter-spacing:.1em;font-size:.85rem;max-width:100%;white-space:normal;line-height:1.3}
+.btn:hover{background:var(--ice)}
+.btn.red{background:var(--red);color:#fff}
+.ghost{background:none;border:0;color:var(--mut);padding:10px 0;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase}
+.ghost:hover{color:var(--ink)}
+.bar{height:3px;background:var(--line);margin:14px 0 26px}.bar i{display:block;height:100%;background:var(--red);transition:width .25s}
+.opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:14px 16px;margin:10px 0;line-height:1.45;overflow-wrap:anywhere}
+.opt:hover{border-color:var(--ice)}.opt.on{border-color:var(--red);background:#1b1315}
+.ax{margin:12px 0}.ax div{display:flex;justify-content:space-between;gap:10px;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em}
+.ax b{display:block;height:6px;background:var(--line);margin-top:5px}.ax b i{display:block;height:100%;background:var(--ice)}
+.ax.hot b i{background:var(--red)}
+.verdict p{border-left:3px solid var(--red);padding-left:14px;margin:14px 0}
+.box{border:1px solid var(--line);background:var(--card);padding:20px;margin-top:26px}
+.code{font:700 1.8rem/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;color:var(--ice);overflow-wrap:anywhere;margin:.3em 0}
+.err{color:var(--red);min-height:1.4em;margin:10px 0 0}
+.fig{position:relative;aspect-ratio:16/9;margin:22px 0;background:radial-gradient(ellipse at 50% 40%,#23272f,#0b0c0e 75%);border:1px solid var(--line);overflow:hidden}
+.fig img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.2) brightness(.75)}
+.fig::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.88) 100%);pointer-events:none}
+.fig .cap{position:absolute;left:14px;bottom:10px;z-index:1;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.fig.empty img{display:none}
+.sig{margin:34px 0 10px;color:var(--ice);font-family:Georgia,serif;font-size:1.1rem;border-top:1px solid var(--line);padding-top:18px}
+.fine{font-size:11px;opacity:.45;margin:40px 0 0;text-align:center}
+.cover{border:1px solid var(--line);padding:30px 20px;margin:22px 0}
+.toc{padding-left:1.3em}.toc a{color:var(--ice)}
+.ch{margin-top:48px;padding-top:26px;border-top:1px solid var(--line)}
+.ch h3{font-size:1.55rem;margin:.2em 0 .5em}
+.ch h4{margin:1.6em 0 .3em;font-family:system-ui,sans-serif;font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;color:var(--red)}
+.ch h5{margin:1.8em 0 0;font-size:1.05rem;color:var(--ice);font-weight:600}
+.ch ol{padding-left:1.3em}.ch li{margin:.4em 0}
+.rule{border:1px solid var(--ice);padding:12px 14px;margin-top:1.2em;font-weight:600}
+@media print{
+ body{background:#fff;color:#000;font:11.5pt/1.55 Georgia,serif}
+ .noprint{display:none!important}
+ section{padding:0;max-width:none}
+ .cover{border:0;border-bottom:2px solid #000;padding:20mm 0;page-break-after:always}
+ .ch{page-break-before:always;border:0;margin:0;padding:0}
+ .ch h4,.kick{color:#000}.toc a{color:#000}.mut,.lead{color:#444}.ch h5,.sig{color:#000}
+ .rule{border:2px solid #000;page-break-inside:avoid}
+ .ax b{border:1px solid #000;background:#fff}.ax b i{background:#000!important}
+ .fig{break-inside:avoid}
+ @page{margin:20mm}
+}
+</style>
+</head>
+<body>
+
+<section id="home">
+ <p class="kick">Alpha. Bêta. Pas de politesse.</p>
+ <h1>VOIX DE L'OMBRE</h1>
+ <p class="lead">Dans ton couple, qui mène, et qui se fait manipuler ? Dix-huit questions pour le savoir.</p>
+ <p class="mut">Réponds comme tu agis, pas comme tu voudrais agir.</p>
+ <div data-fig="masque-tombe|Un masque blanc qui se fissure et tombe, fort contraste, fond noir|Le masque tombe"></div>
+ <div class="row"><button class="btn" onclick="start(1)">TESTER LA RÉALITÉ</button></div>
+</section>
+
+<section id="quiz" hidden>
+ <p class="kick" id="qk"></p>
+ <div class="bar"><i id="pb"></i></div>
+ <h2 id="qt"></h2>
+ <div id="qo"></div>
+ <button class="ghost" onclick="back()">← Retour</button>
+</section>
+
+<section id="res" hidden>
+ <p class="kick">Verdict gratuit · rapport de force</p>
+ <h2 id="rt"></h2>
+ <div id="rb"></div>
+ <div class="verdict" id="rv"></div>
+ <div data-fig="homme-soumis|Homme assis la tête baissée, lumière faible|Tête baissée"></div>
+ <div class="box">
+  <p class="kick">Ton code de session</p>
+  <div class="code" id="codeA"></div>
+  <p class="mut">Il sert à retrouver ton paiement.</p>
+ </div>
+ <p class="sig">Si tu veux la mentalité de l'ombre, coupe ce qui te vide, pose une règle et ne demande pas la permission. Personne ne te prend ta place. Tu la laisses.</p>
+ <div class="box">
+  <p class="kick">Verrouillé</p>
+  <h2 style="margin-top:.3em">Ton profil : alpha ou bêta ?</h2>
+  <p>18 questions sur toi : ego, ce que tu encaisses, ton cadre, ton sang-froid, ta décision. Puis un dossier de 9 chapitres qui croise tout, avec des actions pour cette semaine.</p>
+  <div class="row"><button class="btn red" onclick="show('pay')">Débloquer · 5 000 FCFA</button></div>
+ </div>
+ <p class="fine">C'est con mais c'est réel : celui qui a peur de perdre a déjà perdu.</p>
+</section>
+
+<section id="pay" hidden>
+ <p class="kick">Paiement · 5 000 FCFA</p>
+ <h2>Paie, puis reviens ici</h2>
+ <div class="box">
+  <p class="mut">Ton code de session :</p>
+  <div class="code" id="codeB"></div>
+  <p>Choisis ton moyen de paiement. Après le paiement, reviens sur cette page : l'accès s'ouvre seul.</p>
+  <div class="row"><button class="btn red" onclick="checkout('wave')">Payer avec Wave</button><button class="btn red" onclick="checkout('orange')">Payer avec Orange Money</button></div>
+  <div class="row"><button class="btn" onclick="check()">J'ai payé : vérifier</button></div>
+  <p class="err" id="err"></p>
+ </div>
+ <div class="row"><button class="ghost" onclick="show('res')">← Retour au verdict</button></div>
+</section>
+
+<section id="wait" hidden>
+ <p class="kick">Un instant</p>
+ <h2>Ton dossier se prépare…</h2>
+</section>
+
+<section id="bookS" hidden>
+ <div class="noprint">
+  <div class="row"><button class="btn" onclick="window.print()">Imprimer / Enregistrer en PDF</button></div>
+  <p class="mut">Dans la fenêtre d'impression, choisis « Enregistrer au format PDF ».</p>
+ </div>
+ <div id="book"></div>
+</section>
+
+<script>
+const $=s=>document.querySelector(s);
+/* URL du backend. Vide = même adresse que la page (le backend sert index.html). */
+const API_URL="";
+
+const AX={CU:"Culpabilisation",CH:"Chantage affectif",TS:"Tests de soumission",ME:"Qui mène"};
+const LIB={CU:"Elle te rend coupable pour te faire céder.",CH:"Elle utilise le silence ou la menace pour obtenir ce qu'elle veut.",TS:"Elle teste jusqu'où tu obéis.",ME:"C'est elle qui mène, pas toi."};
+
+/* [axe, question, réponse 0 (sain), 1, 2, 3 (grave)] : l'ordre d'affichage est mélangé. */
+const Q1=[
+["CU","Tu sors avec tes amis. Elle dit : « Tu me laisses toute seule, tu es sûr ? »","Elle dit « amuse-toi bien ». Rien d'autre.","Elle fait une remarque. J'y vais quand même.","Je reste souvent pour éviter l'ambiance.","J'y vais de moins en moins. Je me sens coupable."],
+["CU","Après une dispute, qui a l'impression d'avoir tort ?","Celui qui a vraiment tort.","Souvent moi, même si je ne suis pas sûr.","Moi, presque toujours.","Moi. Même quand le problème venait d'elle."],
+["CU","Elle te rappelle une vieille erreur déjà réglée :","Jamais.","Rarement, et on en parle.","Souvent, pendant les disputes.","Dès que je ne fais pas ce qu'elle veut."],
+["CU","Tu dis non à une de ses demandes :","Elle accepte.","Elle soupire, mais accepte.","Elle dit que je ne pense qu'à moi.","Elle dit que je ne l'aime pas."],
+["CU","Tu fais quelque chose de gentil pour elle :","Elle remercie.","Elle remercie, puis demande plus.","Elle dit que c'est le minimum.","Elle me reproche ce que je n'ai pas fait."],
+["CH","Pour obtenir quelque chose, elle :","Demande clairement.","Boude un peu.","Ne me parle plus jusqu'à ce que je cède.","Menace de partir pour que je cède."],
+["CH","Elle utilise l'affection ou le sexe comme récompense ou punition :","Jamais.","Parfois, c'est flou.","Souvent. Je l'ai compris.","C'est la règle chez nous."],
+["CH","Quand tu n'es pas d'accord, elle te fait payer par :","Rien. On parle.","Un jour de froid.","Plusieurs jours de silence.","Le silence, puis elle parle de moi à ses amies ou à ma famille."],
+["CH","Elle te compare à d'autres hommes :","Jamais.","Une fois, en passant.","Pour me pousser à faire ce qu'elle veut.","Souvent. Je me sens moins bien que les autres."],
+["TS","Elle te demande un truc inutile, juste pour voir si tu obéis :","Ça ne s'est jamais passé.","Une fois, je crois.","Oui, et j'ai obéi.","Régulièrement. J'obéis."],
+["TS","Tu donnes ton avis et elle te coupe :","Jamais.","Parfois.","Souvent. Je finis par me taire.","Je ne donne plus mon avis."],
+["TS","Tu proposes un plan et elle le change :","On négocie.","Elle change, j'accepte une fois sur deux.","Elle change presque toujours.","Je ne propose plus."],
+["TS","Elle te corrige devant les autres :","Jamais.","Une fois, pour rire.","Assez souvent. Les autres le voient.","Tout le temps. J'ai l'habitude."],
+["ME","Qui décide du budget et des grosses dépenses ?","Les deux, ensemble.","Moi, avec son avis.","Elle, avec mon accord de façade.","Elle. Je demande la permission."],
+["ME","Qui décide de tes sorties, tes horaires, tes projets ?","Moi.","Moi, après discussion.","Elle valide d'abord.","Elle décide, je m'adapte."],
+["ME","Elle dit non à ton projet important :","J'avance quand même, après discussion.","J'attends qu'elle change d'avis.","Je laisse tomber en silence.","Je le fais en cachette."],
+["ME","Après une dispute, qui revient en premier vers l'autre ?","Celui qui a tort.","Chacun son tour.","Moi, presque toujours.","Moi. Toujours. Même si elle a tort."],
+["ME","Dans ce couple, qui a le plus peur de perdre l'autre ?","Aucun des deux.","Chacun un peu.","Moi.","Moi, et elle le sait."]
+];
+const Q2=[
+["EG","Quelqu'un se moque de toi devant des gens :","Je réponds calmement, ou ça ne me touche pas.","Je ris, mais ça me reste.","Je veux me venger plus tard.","Je rigole avec eux pour qu'ils m'aiment bien."],
+["EG","Tu fais une erreur en public :","Je le dis simplement et je corrige.","J'ai honte, mais je continue.","Je me justifie longtemps.","Je m'excuse trop et je m'en veux."],
+["EG","Tu as besoin qu'on te dise que tu es bien :","Rarement.","Parfois.","Souvent.","Tout le temps."],
+["EG","On te fait un compliment. Tu :","Dis merci.","Minimises un peu.","Cherches ce qu'on veut de moi.","Me sens obligé de rendre quelque chose."],
+["EN","Un ami te doit de l'argent depuis des mois :","Je le réclame.","Je le réclame mollement.","J'attends qu'il y pense.","Je n'en parle plus."],
+["EN","Quelqu'un te parle mal :","Je le reprends tout de suite.","Je le reprends plus tard.","Je laisse passer.","Je m'excuse presque."],
+["EN","Au travail, on te donne le travail des autres :","Je refuse.","Je râle, mais je le fais.","Je le fais sans rien dire.","Je le fais, et je remercie."],
+["EN","Combien de fois par semaine tu avales un truc qui te dérange ?","Presque jamais.","Une ou deux fois.","Plusieurs fois.","Tous les jours."],
+["CA","Tes règles personnelles (argent, temps, limites) :","J'en ai, et je les tiens.","J'en ai, je les tiens à moitié.","Je les change selon les gens.","Je n'en ai pas vraiment."],
+["CA","Quelqu'un dépasse ta limite pour la deuxième fois :","Je coupe ou je sanctionne.","Je le répète.","Je laisse passer.","Je m'excuse d'avoir fait une scène."],
+["CA","Tu dis « non » :","Sans me justifier.","En donnant une raison.","En donnant trois raisons.","Je finis par dire oui."],
+["CA","Ton temps libre appartient à :","Moi.","Moi, en partie.","Surtout aux autres.","Aux autres. Il ne m'en reste plus."],
+["SF","On te provoque pour te faire sortir de tes gonds :","Je reste calme et net.","Je tiens, mais je tremble.","Je réponds trop vite.","J'explose ou je fuis."],
+["SF","Une mauvaise nouvelle arrive :","Je respire, puis j'agis.","Il me faut une heure pour réagir.","Je panique un peu.","Je cherche quelqu'un pour me rassurer."],
+["SF","Elle crie ou pleure pendant une dispute :","Je reste calme et je garde ma position.","Je baisse le ton, mais je tiens.","Je cède pour que ça s'arrête.","Je craque."],
+["DE","Un choix à faire pour vous deux :","Je tranche vite après avoir écouté.","Je consulte beaucoup, puis je tranche.","J'attends qu'elle choisisse.","Je laisse faire. Elle choisit."],
+["DE","Tu as décidé quelque chose. Elle proteste :","Je tiens si c'est juste.","J'écoute, puis je tiens.","Je change à moitié.","Je change tout."],
+["DE","Tu penses à quitter cette relation :","Je regarde les faits et je décide.","J'y pense, mais je repousse.","Je n'ose même pas y penser.","Impossible. Je me sens piégé."]
+];
+const TIER=[
+"Peu de manipulation visible. Le rapport de force est à peu près équilibré. Reste attentif.",
+"Quelques tensions. Elle pousse, tu cèdes parfois. Ce n'est pas encore grave, mais ça s'installe.",
+"Tu te fais manipuler régulièrement : culpabilité, silence, pression. Tu cèdes souvent. Tu appelles ça « la paix ». C'est de la soumission.",
+"Tu es dominé dans ce couple. Elle mène, tu obéis, et tu le paies cher. Ce n'est pas un hasard : tu as appris à céder."
+];
+const TIERH=["équilibré","sous pression","soumis souvent","dominé"];
+
+let A1=[],A2=[],cur=0,qz=1,ok=false,code="";
+const PERM=[[2,0,3,1],[1,3,0,2],[3,2,1,0],[0,3,2,1]];
+
+function show(id){["home","quiz","res","pay","wait","bookS"].forEach(s=>$("#"+s).hidden=s!==id);scrollTo(0,0)}
+function start(n){
+ if(n==2&&!ok){show("pay");return}
+ qz=n;cur=0;if(n==1)A1=[];else A2=[];show("quiz");draw();
+}
+function draw(){
+ const Q=qz==1?Q1:Q2,A=qz==1?A1:A2,q=Q[cur];
+ $("#qk").textContent=(qz==1?"Quiz 1 · ton couple":"Quiz 2 · toi")+" — "+(cur+1)+" / "+Q.length;
+ $("#pb").style.width=(cur/Q.length*100)+"%";
+ $("#qt").textContent=q[1];
+ $("#qo").innerHTML="";
+ PERM[cur%4].forEach(k=>{
+  const b=document.createElement("button");
+  b.className="opt"+(A[cur]===k?" on":"");
+  b.textContent=q[2+k];
+  b.onclick=()=>{A[cur]=k;document.querySelectorAll(".opt").forEach(x=>x.classList.remove("on"));b.classList.add("on");
+   setTimeout(()=>{cur++;if(cur>=Q.length)(qz==1?res1():genBook());else draw()},180)};
+  $("#qo").appendChild(b);
+ });
+}
+function back(){if(cur>0){cur--;draw()}else if(qz==1)show("home");else show("res")}
+
+function score(){
+ const s={},n={};
+ Q1.forEach((q,i)=>{s[q[0]]=(s[q[0]]||0)+A1[i];n[q[0]]=(n[q[0]]||0)+1});
+ const r={};for(const k in s)r[k]=Math.round(s[k]/(3*n[k])*100);return r;
+}
+function res1(){
+ const S=score(),ks=Object.keys(S).sort((a,b)=>S[b]-S[a]);
+ const g=Math.round(ks.reduce((t,k)=>t+S[k],0)/ks.length),t=g<25?0:g<50?1:g<75?2:3;
+ code="VO-"+Array.from({length:4},()=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[Math.floor(Math.random()*32)]).join("");
+ $("#codeA").textContent=code;$("#codeB").textContent=code;
+ $("#rt").textContent="Rapport de force : "+TIERH[t]+" ("+g+" %)";
+ $("#rb").innerHTML=ks.map(k=>`<div class="ax ${S[k]>=50?"hot":""}"><div><span>${AX[k]}</span><span>${S[k]} %</span></div><b><i style="width:${S[k]}%"></i></b></div>`).join("");
+ $("#rv").innerHTML=`<p>${TIER[t]}</p>`+
+  ks.slice(0,2).map(k=>`<p><b>${AX[k]} : ${S[k]} %.</b> ${S[k]>=50?LIB[k]:"Pas de problème net ici, pour l'instant."}</p>`).join("")+
+  `<p>Ce n'est que la moitié du tableau. L'autre moitié, c'est toi : alpha ou bêta ? Elle est verrouillée.</p>`;
+ try{localStorage.setItem("vo",JSON.stringify({code,A1}))}catch(e){}
+ show("res");
+}
+
+/* ===== Paiement : tout passe par le backend ===== */
+async function api(path,opt){const r=await fetch(API_URL+path,opt);const d=await r.json().catch(()=>({}));return {r,d}}
+async function checkout(m){
+ const e=$("#err");e.textContent="";
+ try{
+  const {r,d}=await api("/api/create-payment",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({session:code,method:m})});
+  if(d.demo)return check();
+  if(d.url){try{localStorage.setItem("vo",JSON.stringify({code,A1}))}catch(x){}location.href=d.url}
+  else e.textContent=d.error||"Le paiement n'a pas démarré. Réessaie.";
+ }catch(x){e.textContent="Serveur injoignable."}
+}
+async function check(){
+ const e=$("#err");e.textContent="";
+ try{
+  const {d}=await api("/api/session-status?session="+encodeURIComponent(code));
+  if(d.paid){ok=true;start(2)}else e.textContent="Paiement pas encore reçu. Attends une minute et réessaie.";
+ }catch(x){e.textContent="Serveur injoignable."}
+}
+async function genBook(){
+ show("wait");
+ try{
+  const {r,d}=await api("/api/generate-ebook",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({session:code,a1:A1,a2:A2})});
+  if(!r.ok||!d.html){ok=false;show("pay");$("#err").textContent=d.error||"Accès refusé.";return}
+  $("#book").innerHTML=d.html;hydrate();show("bookS");
+ }catch(x){show("pay");$("#err").textContent="Serveur injoignable."}
+}
+
+/* Visuels : si l'image manque, on garde le fond sombre et le libellé */
+function hydrate(){document.querySelectorAll("[data-fig]").forEach(d=>{
+ const [f,alt,l]=d.dataset.fig.split("|");d.className="fig";d.removeAttribute("data-fig");
+ const i=new Image();i.alt=alt;i.loading="lazy";i.onerror=()=>d.classList.add("empty");i.src="assets/"+f+".jpg";
+ const c=document.createElement("span");c.className="cap";c.textContent=l;d.append(i,c)})}
+
+hydrate();
+try{const sv=JSON.parse(localStorage.getItem("vo")||"null");
+ if(sv&&sv.code){code=sv.code;A1=sv.A1||[];$("#codeA").textContent=code;$("#codeB").textContent=code;
+  if(/retour/.test(location.search)){show("pay");check()}}}catch(e){}
+</script>
+</body>
+</html>
