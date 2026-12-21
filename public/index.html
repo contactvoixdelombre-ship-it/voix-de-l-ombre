@@ -51,16 +51,16 @@ button{font:inherit;cursor:pointer}
 .ch ol{padding-left:1.3em}.ch li{margin:.4em 0}
 .rule{border:1px solid var(--ice);padding:12px 14px;margin-top:1.2em;font-weight:600}
 @media print{
- body{background:#fff;color:#000;font:11.5pt/1.55 Georgia,serif}
- .noprint{display:none!important}
- section{padding:0;max-width:none}
- .cover{border:0;border-bottom:2px solid #000;padding:20mm 0;page-break-after:always}
- .ch{page-break-before:always;border:0;margin:0;padding:0}
- .ch h4,.kick{color:#000}.toc a{color:#000}.mut,.lead{color:#444}.ch h5,.sig{color:#000}
- .rule{border:2px solid #000;page-break-inside:avoid}
- .ax b{border:1px solid #000;background:#fff}.ax b i{background:#000!important}
- .fig{break-inside:avoid}
- @page{margin:20mm}
+  body{background:#fff;color:#000;font:10pt/1.38 Georgia,serif;margin:0}
+  .noprint{display:none!important}
+  section{padding:0;max-width:none}
+  .cover{border:0;border-bottom:2px solid #000;padding:10mm 0;margin-bottom:6mm}
+  .fig.empty{display:none!important}
+  .ch{margin-top:6mm;padding-top:3mm;border-top:1px solid #000;break-inside:avoid;page-break-inside:avoid}
+  .ch h3,.kick,.toc a,.mut,.lead,.ch h5,.sig{color:#000}
+  .rule{border:1px solid #000;padding:2.5mm 3.5mm;margin-top:2mm;break-inside:avoid;page-break-inside:avoid}
+  .ax b,.ax b i{background:#000!important}
+  @page{size:A4;margin:10mm}
 }
 </style>
 </head>
