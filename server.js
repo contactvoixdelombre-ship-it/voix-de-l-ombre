@@ -73,7 +73,14 @@ app.post("/api/generate-ebook",(req,res)=>{
 });
 
 // Sert seulement le front (pas le dossier backend, pas les secrets).
-app.get("/", (q, r) => r.sendFile(path.join(__dirname, "index.html")));
+const fs = require("fs");
+app.get("/", (req, res) => {
+  const rootHtml = path.join(__dirname, "index.html");
+  const publicHtml = path.join(__dirname, "public", "index.html");
+  if (fs.existsSync(rootHtml)) return res.sendFile(rootHtml);
+  if (fs.existsSync(publicHtml)) return res.sendFile(publicHtml);
+  return res.status(404).send("index.html introuvable");
+});
 app.use("/assets",express.static(path.join(__dirname,"..","assets")));
 
 app.listen(PORT,()=>console.log("VOIX DE L'OMBRE sur http://localhost:"+PORT+(DEMO_MODE?"  [DEMO_MODE]":"")));
