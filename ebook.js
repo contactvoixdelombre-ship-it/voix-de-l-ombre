@@ -202,3 +202,7 @@ exports.build = (a1, a2) => {
     `<p class="fine">C'est con mais c'est réel : celui qui a peur de perdre a déjà perdu.</p>`
   );
 };
+const { buildEbookBlueprint } = require("./ebook-engine");
+
+exports.buildBlueprint = (code = "VO-TEST", answers = {}) =>
+  buildEbookBlueprint({ code, answers });
