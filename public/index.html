@@ -243,28 +243,49 @@ async function checkout(m){
  }catch(x){e.textContent="Serveur injoignable."}
 }
 function buildFreeVerdict5Sentences(stats = {}) {
-  const culp = Math.max(5, Math.min(95, Number(stats.culpabilisation ?? 45)));
-  const soum = Math.max(5, Math.min(95, Number(stats.soumission ?? 45)));
-  const profil = String(stats.profil || "Cadre en test").trim();
-  const code = String(stats.code || "").trim();
-  const prefix = code ? "Session " + code + " - " : "";
+  const culp = Math.max(0, Math.min(100, Number(stats.culpabilisation ?? 50)));
+  const soum = Math.max(0, Math.min(100, Number(stats.soumission ?? 50)));
+  const rawProfil = String(stats.profil || "").toLowerCase();
 
-  const stance =
-    culp >= 65 || soum >= 65
-      ? "tu cedes du terrain trop vite des que la pression monte"
-      : culp >= 40 || soum >= 40
-        ? "tu alternes entre tenue de cap et concessions reflexes"
-        : "tu gardes une base stable, mais tu as des angles morts sur les relances";
+  const level =
+    culp >= 65 || soum >= 65 || rawProfil.includes("domin") || rawProfil.includes("soumis")
+      ? "fort"
+      : culp >= 38 || soum >= 38
+        ? "moyen"
+        : "faible";
 
-  return [
-    prefix + "Diagnostic : " + profil + " (" + culp + "% culpabilisation, " + soum + "% soumission).",
-    "Dans tes echanges, " + stance + ".",
+  const s1 =
+    level === "fort"
+      ? "Tes réponses montrent un déséquilibre marqué : tu laisses souvent l'autre fixer la température de l'échange."
+      : level === "moyen"
+        ? "Tes réponses montrent une tension entre ta volonté de tenir ta ligne et un réflexe d'accommodation."
+        : "Tes réponses montrent une base plutôt solide, même si certains angles morts apparaissent sous pression.";
+
+  const s2 =
     culp >= soum
-      ? "Face aux reproches, tu cherches surtout a apaiser avant de verifier la demande."
-      : "Face a l'insistance, tu acceptes vite du flou pour eviter le froid.",
-    "Pause d'une heure minimum avant de repondre aux messages tendus, puis une phrase nette.",
-    "L'e-book a 6 000 F CFA detaille ensuite tes scenarios avant/apres et ton plan 30 jours."
-  ].join(" ");
+      ? "Dès qu'un reproche tombe, tu cherches d'abord à prouver ta bonne foi au lieu d'examiner la demande."
+      : "Quand l'échange se tend, tu cèdes du terrain sur les détails pour éviter le froid immédiat.";
+
+  const s3 =
+    level === "fort"
+      ? "À force d'encaisser sans poser de limite visible, tes concessions sont lues comme un acquis."
+      : level === "moyen"
+        ? "En alternant fermeté et justification, tu envoies un signal flou qui invite à la relance."
+        : "Même avec du recul, tu peux encore te faire piéger par des demandes répétées déguisées en urgence.";
+
+  const s4 =
+    "Le vrai coût n'est pas l'accord ponctuel, c'est la perte de respect silencieux qui s'installe ensuite.";
+
+  const s5 =
+    "Pour reprendre la main gratuitement dès aujourd'hui, coupe les longs messages d'explication et réponds en faits courts.";
+
+  const s6 =
+    "Laisse passer un temps mort avant de trancher quand on te presse, puis redis ta position une seule fois sans t'excuser.";
+
+  const s7 =
+    "Si tu veux le détail complet de tes scénarios avant/après et le protocole sur 30 jours, l'e-book à 6 000 F CFA est prêt pour ça.";
+
+  return [s1, s2, s3, s4, s5, s6, s7].join(" ");
 }
 async function check(){
   const e=$("#err");e.textContent="";
