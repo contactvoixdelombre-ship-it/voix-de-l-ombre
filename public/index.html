@@ -247,27 +247,24 @@ function buildFreeVerdict5Sentences(stats = {}) {
   const soum = Math.max(5, Math.min(95, Number(stats.soumission ?? 45)));
   const profil = String(stats.profil || "Cadre en test").trim();
   const code = String(stats.code || "").trim();
-  const prefix = code ? `Session ${code} — ` : "";
+  const prefix = code ? "Session " + code + " - " : "";
 
   const stance =
     culp >= 65 || soum >= 65
-      ? "tu cèdes du terrain trop vite dès que la pression monte"
+      ? "tu cedes du terrain trop vite des que la pression monte"
       : culp >= 40 || soum >= 40
-        ? "tu alternes entre tenue de cap et concessions réflexes"
-        : "tu gardes une base stable, mais tu as encore des angles morts sur les relances";
+        ? "tu alternes entre tenue de cap et concessions reflexes"
+        : "tu gardes une base stable, mais tu as des angles morts sur les relances";
 
-  const s1 = `${prefix}Ton diagnostic indique un positionnement « ${profil} » avec ${culp}% de culpabilisation et ${soum}% de soumission.`;
-  const s2 = `Dans tes échanges, ${stance}, ce qui donne parfois l'impression que ton accord s'achète par la justification.`;
-  const s3 =
+  return [
+    prefix + "Diagnostic : " + profil + " (" + culp + "% culpabilisation, " + soum + "% soumission).",
+    "Dans tes echanges, " + stance + ".",
     culp >= soum
-      ? "Quand on te reproche un silence ou un choix, tu cherches d'abord à apaiser plutôt qu'à vérifier si la demande est légitime."
-      : "Face à une insistance répétée, tu acceptes des conditions floues pour éviter le froid immédiat.";
-  const s4 =
-    "Pour casser ce réflexe gratuitement, marque une pause d'au moins une heure avant de répondre aux messages chargés et réponds en une phrase nette.";
-  const s5 =
-    "L'e-book complet à 6 000 F CFA sert ensuite à dérouler tes scénarios avant/après et ton plan d'action sur 30 jours.";
-
-  return [s1, s2, s3, s4, s5].join(" ");
+      ? "Face aux reproches, tu cherches surtout a apaiser avant de verifier la demande."
+      : "Face a l'insistance, tu acceptes vite du flou pour eviter le froid.",
+    "Pause d'une heure minimum avant de repondre aux messages tendus, puis une phrase nette.",
+    "L'e-book a 6 000 F CFA detaille ensuite tes scenarios avant/apres et ton plan 30 jours."
+  ].join(" ");
 }
 async function check(){
   const e=$("#err");e.textContent="";
