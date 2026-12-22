@@ -71,7 +71,18 @@ app.post("/api/generate-ebook",(req,res)=>{
  
  res.json({html:build(a1,a2)});
 });
+app.post("/api/webhooks/chariow", (req, res) => {
+  const secret = req.headers["x-webhook-secret"];
+  if (process.env.CHARIOW_WEBHOOK_SECRET && secret !== process.env.CHARIOW_WEBHOOK_SECRET) {
+    return res.status(401).json({ error: "invalid secret" });
+  }
+  const code = String(req.body?.code || req.body?.metadata?.code || req.body?.session || "").trim();
+  if (!code) return res.status(400).json({ error: "code manquant" });
 
+  const prev = sessions.get(code) || { paid: false };
+  sessions.set(code, { ...prev, paid: true, paidAt: Date.now() });
+  return res.json({ ok: true, code, paid: true });
+});
 // Sert seulement le front (pas le dossier backend, pas les secrets).
 const fs = require("fs");
 app.get("/", (req, res) => {
