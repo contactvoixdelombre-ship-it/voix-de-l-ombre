@@ -258,20 +258,19 @@ function back(){if(cur>0){cur--;draw()}else if(qz==1)show("home");else show("res
 function score(){
  const s={},n={};
  Q1.forEach((q,i)=>{s[q[0]]=(s[q[0]]||0)+A1[i];n[q[0]]=(n[q[0]]||0)+1});
- const r={};for(const k in s)r[k]=Math.round(s[k]/(3*n[k])*100);return r;
+ const r={};for(const k in s){const d=3*(n[k]||0);r[k]=d?Math.max(0,Math.min(100,Math.round((s[k]/d)*100))):0;}return r;
 }
 function res1(){
- const S=score(),ks=Object.keys(S).sort((a,b)=>S[b]-S[a]);
- const g=Math.round(ks.reduce((t,k)=>t+S[k],0)/ks.length),t=g<25?0:g<50?1:g<75?2:3;
- code="VO-"+Array.from({length:4},()=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[Math.floor(Math.random()*32)]).join("");
- $("#codeA").textContent=code;$("#codeB").textContent=code;
- $("#rt").textContent="Rapport de force : "+TIERH[t]+" ("+g+" %)";
- $("#rb").innerHTML=ks.map(k=>`<div class="ax ${S[k]>=50?"hot":""}"><div><span>${AX[k]}</span><span>${S[k]} %</span></div><b><i style="width:${S[k]}%"></i></b></div>`).join("");
- $("#rv").innerHTML=`<p>${TIER[t]}</p>`+
-  ks.slice(0,2).map(k=>`<p><b>${AX[k]} : ${S[k]} %.</b> ${S[k]>=50?LIB[k]:"Pas de problème net ici, pour l'instant."}</p>`).join("")+
-  `<p>Ce n'est que la moitié du tableau. L'autre moitié, c'est toi : alpha ou bêta ? Elle est verrouillée.</p>`;
- try{localStorage.setItem("vo",JSON.stringify({code,A1}))}catch(e){}
- show("res");
+  const S=score(),ks=Object.keys(S).sort((a,b)=>S[b]-S[a]);
+  const vals=ks.map(k=>Number.isFinite(Number(S[k]))?Math.max(0,Math.min(100,Math.round(Number(S[k])))):0);
+  ks.forEach((k,i)=>{S[k]=vals[i];});
+  const g=ks.length?Math.round(vals.reduce((t,v)=>t+v,0)/ks.length):0;
+  const t=g<25?0:g<50?1:g<75?2:3;
+  $("#rt").textContent="Rapport de force : "+TIERH[t]+" ("+g+" %)";
+  $("#rb").innerHTML=ks.map(k=>`<div class="ax ${S[k]>=50?"hot":""}"><div><span>${AX[k]}</span><span>${S[k]} %</span></div><div><b style="width:${S[k]}%"></b></div></div>`).join("");
+  $("#rv").innerHTML=`<p>${TIER[t]}</p>`+
+    ks.slice(0,2).map(k=>`<p><b>${AX[k]} : ${S[k]} %</b> ${S[k]>=50?LIB[k]:"Pas de problème net ici, pour l'instant."}</p>`).join("");
+  show("res");
 }
 
 /* ===== Paiement : tout passe par le backend ===== */
