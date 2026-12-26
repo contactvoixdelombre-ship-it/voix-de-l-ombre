@@ -133,33 +133,11 @@ button{font:inherit;cursor:pointer}
  <div class="verdict" id="rv"></div>
  <div data-fig="homme-soumis|Homme assis la tête baissée, lumière faible|Tête baissée"></div>
  <div class="box">
-  <p class="kick">Ton code de session</p>
-  <div class="code" id="codeA"></div>
-  <p class="mut">Il sert à retrouver ton paiement.</p>
- </div>
+ 
  <p class="sig">Si tu veux la mentalité de l'ombre, coupe ce qui te vide, pose une règle et ne demande pas la permission. Personne ne te prend ta place. Tu la laisses.</p>
- <div class="box">
-  <p class="kick">Verrouillé</p>
-  <h2 style="margin-top:.3em">Ton profil : alpha ou bêta ?</h2>
-  <p>18 questions sur toi : ego, ce que tu encaisses, ton cadre, ton sang-froid, ta décision. Puis un dossier de 9 chapitres qui croise tout, avec des actions pour cette semaine.</p>
-  <div class="row"><button class="btn red" onclick="show('pay')">Débloquer · 6 000 FCFA</button></div>
-<div id="freeVerdictBox" style="margin-top:14px;padding:12px;border:1px solid #333;background:#111;color:#f5f5f5;line-height:1.5;"></div> </div>
- <p class="fine">C'est con mais c'est réel : celui qui a peur de perdre a déjà perdu.</p>
+<div id="freeVerdictBox"></div>
+  </div>
 </section>
-
-<section id="pay" hidden>
- <p class="kick">Paiement · 6 000 FCFA</p>
- <h2>Ton code de l'ombre</h2>
- <div class="box">
-  <p class="mut">Ton code de session :</p>
-  <div class="code" id="codeB"></div>
-  <p>Conserve ce code, puis passe à la commande pour recevoir ton code l'ombre.</p>
-  <div class="row"><button class="btn red" type="button" onclick="window.location.href='/checkout.html?code=' + encodeURIComponent((document.getElementById('codeB')?.textContent || localStorage.getItem('vo_code') || 'VO-TEST').trim())">Reçois ton code de l'ombre</button></div>
-  <p class="err" id="err"></p>
- </div>
- <div class="row"><button class="ghost" onclick="show('res')">← Retour au verdict</button></div>
-</section>
-
 <section id="wait" hidden>
  <p class="kick">Un instant</p>
  <h2>Ton dossier se prépare…</h2>
